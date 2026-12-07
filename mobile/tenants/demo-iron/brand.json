@@ -1,0 +1,39 @@
+{
+  "$schema": "../brand.schema.json",
+  "id": "demo-iron",
+  "name": "Iron House",
+  "slug": "iron-house",
+  "scheme": "ironhouse",
+  "bundleId": "com.gymos.ironhouse",
+  "version": "1.0.0",
+  "languages": ["en", "ar"],
+  "splashBackground": "#0b1220",
+  "androidIconBackground": "#0b1220",
+  "theme": {
+    "dark": {
+      "base": "#0b1220",
+      "spot": "#22d3ee",
+      "spot2": "#1d4ed8",
+      "rim": "#a3e635",
+      "beam": "#dff7ff",
+      "acc": "#0284c7",
+      "acc2": "#2563eb",
+      "accInk": "#7dd3fc",
+      "grad": {
+        "action": ["#38bdf8", "#0ea5e9", "#2563eb"],
+        "ember": ["#38bdf8", "#4f46e5"]
+      },
+      "hue": { "orange": "#0ea5e9", "pink": "#6366f1" },
+      "ring": { "move": ["#7dd3fc", "#0ea5e9"], "time": ["#a5b4fc", "#6366f1"] }
+    },
+    "light": {
+      "base": "#eef4fb",
+      "spot": "#7dd3fc",
+      "spot2": "#38bdf8",
+      "rim": "#bef264",
+      "acc": "#0369a1",
+      "acc2": "#1d4ed8",
+      "accInk": "#075985"
+    }
+  }
+}

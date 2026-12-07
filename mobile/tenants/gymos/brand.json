@@ -1,0 +1,15 @@
+{
+  "$schema": "../brand.schema.json",
+  "id": "gymos",
+  "name": "GymOS",
+  "slug": "gymos",
+  "scheme": "gymos",
+  "bundleId": "com.gymos.member",
+  "version": "1.0.0",
+  "languages": ["ar", "en"],
+  "look": "flat",
+  "appearance": "light",
+  "splashBackground": "#f4f4f4",
+  "androidIconBackground": "#FF5711",
+  "theme": {}
+}
