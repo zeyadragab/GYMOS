@@ -1,0 +1,300 @@
+<title>معمارية GymOS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column (RTL) with a sticky section nav; diagrams LTR in their own scroll boxes */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#141A22; --muted:#5A6573; --line:#DCE1E7;
+  --accent:#E8501F; --accent-soft:#FDE9E1; --steel:#1F3A5F; --steel-soft:#E3EAF3;
+  --good:#1E7A4C; --good-soft:#E2F3EA; --warn:#A86A00; --warn-soft:#FBF0DA; --bad:#B42318; --bad-soft:#FBE4E2;
+  --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141A; --surface:#171E27; --ink:#E8ECF1; --muted:#9AA6B4; --line:#2A3441;
+  --accent:#FF7A4D; --accent-soft:#3A2018; --steel:#9DB8DC; --steel-soft:#1C2A3B;
+  --good:#5BC98E; --good-soft:#15291F; --warn:#E5B25A; --warn-soft:#2D2412; --bad:#F2877D; --bad-soft:#331A18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141A; --surface:#171E27; --ink:#E8ECF1; --muted:#9AA6B4; --line:#2A3441;
+  --accent:#FF7A4D; --accent-soft:#3A2018; --steel:#9DB8DC; --steel-soft:#1C2A3B;
+  --good:#5BC98E; --good-soft:#15291F; --warn:#E5B25A; --warn-soft:#2D2412; --bad:#F2877D; --bad-soft:#331A18; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.page{direction:rtl;max-width:1000px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,4.5vw,2.7rem)} h2{font-size:1.55rem} h3{font-size:1.08rem}
+p{margin:0}
+.eyebrow{font-size:.8rem;letter-spacing:.04em;color:var(--accent);font-weight:600}
+.lead{font-size:1.1rem;color:var(--muted);max-width:70ch}
+header.top{display:grid;gap:14px;padding-block:8px 28px;border-bottom:1px solid var(--line)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc ul{list-style:none;margin:0;padding:10px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{white-space:nowrap;display:block;padding:4px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.9rem}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface);color:var(--ink);outline:none}
+section{padding-block:40px 8px;display:grid;gap:16px;scroll-margin-top:56px}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--steel-soft);color:var(--steel)}
+.chip.acc{background:var(--accent-soft);color:var(--accent)} .chip.good{background:var(--good-soft);color:var(--good)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)}
+.diagram{direction:ltr;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.diagram pre{margin:0;min-width:640px;background:transparent}
+.cap{font-size:.88rem;color:var(--muted)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.92rem}
+th,td{text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-weight:500;color:var(--muted);font-size:.84rem;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td code,p code,li code{font-family:var(--f-mono);font-size:.85em;background:var(--steel-soft);color:var(--steel);padding:1px 6px;border-radius:5px;direction:ltr;unicode-bidi:isolate}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.box ul{margin:0;padding-inline-start:18px;display:grid;gap:6px}
+.y{color:var(--good);font-weight:700} .n{color:var(--muted)} .r{color:var(--warn);font-weight:600}
+.matrix td:not(:first-child),.matrix th:not(:first-child){text-align:center}
+.flow{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:f}
+.flow li{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.flow li::before{counter-increment:f;content:counter(f);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--f-display);font-weight:700}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.sprint{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start}
+.sprint .w{font-family:var(--f-mono);font-size:.8rem;color:var(--accent)}
+.sprint ul{margin:0;padding-inline-start:18px;font-size:.92rem;display:grid;gap:3px}
+.note{font-size:.88rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+pre.code{direction:ltr;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:var(--f-mono);font-size:.85rem;margin:0}
+</style>
+
+<div class="page">
+<header class="top">
+  <span class="eyebrow">المعمارية ونطاق الـMVP · ديسمبر 2026</span>
+  <h1>إزاي هنبني GymOS</h1>
+  <p class="lead">التطبيقات، الباك إند، قاعدة البيانات، الصلاحيات، أهم الـFlows، وإيه اللي يدخل في أول نسخة. ومعاها نموذج شاشات شغال وملف قاعدة بيانات أولي.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">React + Vite + Tailwind</span><span class="chip">Expo</span><span class="chip">Supabase</span><span class="chip acc">MVP: 14 أسبوع تقريبًا</span></div>
+</header>
+
+<nav class="toc" aria-label="الأقسام"><ul>
+  <li><a href="#overview">الصورة الكاملة</a></li><li><a href="#stack">التقنيات</a></li><li><a href="#data">قاعدة البيانات</a></li>
+  <li><a href="#roles">الصلاحيات</a></li><li><a href="#flows">أهم الـFlows</a></li><li><a href="#security">الأمان</a></li>
+  <li><a href="#mvp">نطاق الـMVP</a></li><li><a href="#plan">خطة التنفيذ</a></li><li><a href="#files">الملفات</a></li>
+</ul></nav>
+
+<section id="overview">
+  <span class="eyebrow">الصورة الكاملة</span>
+  <h2>3 تطبيقات، باك إند واحد، وربط مع الدفع والأجهزة</h2>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph Clients
+    MA["Member app<br/>Expo iOS/Android"]
+    CA["Coach mode<br/>same Expo app"]
+    SW["Staff web<br/>React + Vite<br/>Reception · Sales · Owner"]
+    KI["Reception kiosk<br/>PWA, offline queue"]
+  end
+  subgraph Supabase
+    AU["Auth<br/>phone OTP"]
+    DB[("Postgres<br/>RLS on every table")]
+    RT["Realtime<br/>chat · occupancy"]
+    ST["Storage<br/>photos · receipts"]
+    EF["Edge Functions<br/>payments · QR · notify"]
+    CR["pg_cron<br/>churn score · reminders"]
+  end
+  subgraph Outside
+    PG["Payment gateway<br/>cards · wallets · installments"]
+    FW["Fawry reference codes"]
+    WA["WhatsApp Business API"]
+    PN["Expo push"]
+    BR["Local bridge<br/>turnstiles · InBody"]
+  end
+  MA --> AU & DB & RT & EF
+  CA --> DB & RT
+  SW --> AU & DB & RT & EF
+  KI --> EF
+  EF --> PG & FW & WA & PN
+  PG -- webhook --> EF
+  BR -- signed events --> EF
+  CR --> DB
+  </pre></div>
+  <p class="cap">كل التطبيقات بتكلم Supabase مباشرة والصلاحيات متطبقة في قاعدة البيانات نفسها (RLS). أي حاجة فيها سر أو فلوس بتعدي على Edge Function.</p>
+</section>
+
+<section id="stack">
+  <span class="eyebrow">التقنيات</span>
+  <h2>اخترنا إيه وليه</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>الجزء</th><th>الاختيار</th><th>السبب</th></tr></thead>
+    <tbody>
+      <tr><td>تطبيق العضو والكوتش</td><td>Expo + React Native + TypeScript</td><td>كود واحد لـiOS وAndroid، تحديثات سريعة من غير ما نستنى المتجر (OTA)، ونفس لغة الويب.</td></tr>
+      <tr><td>داشبورد الموظفين</td><td>React + Vite + TypeScript + Tailwind</td><td>سريعة، مفيهاش SEO محتاج SSR، ونفس الكومبوننتس والـTokens بتاعة النموذج.</td></tr>
+      <tr><td>الريسبشن</td><td>نفس الويب كـPWA على تابلت أو كمبيوتر</td><td>يشتغل Offline بقائمة انتظار في IndexedDB ويزامن لما النت يرجع.</td></tr>
+      <tr><td>الباك إند</td><td>Supabase (Postgres, Auth, Realtime, Storage, Edge Functions)</td><td>بيوفر شهور شغل، الصلاحيات في الداتابيز نفسها، والـRealtime جاهز للشات ومؤشر الزحمة.</td></tr>
+      <tr><td>تسجيل الدخول</td><td>رقم الموبايل + OTP</td><td>ده المتعود عليه في مصر. الموظفين عليهم كمان كلمة سر و2FA.</td></tr>
+      <tr><td>الدفع</td><td>بوابة دفع مصرية + أكواد فوري + InstaPay بتأكيد يدوي</td><td>InstaPay مفيهوش API عام للتجار، فبيتسجل بالمرجع ويتأكد من الريسبشن أو المحاسب.</td></tr>
+      <tr><td>الرسايل</td><td>WhatsApp Business API + Expo push + SMS للـOTP</td><td>واتساب هو القناة اللي الناس بترد عليها فعلًا.</td></tr>
+      <tr><td>الأجهزة</td><td>Bridge صغير على كمبيوتر الجيم</td><td>بيكلم البوابات وأجهزة InBody على الشبكة المحلية ويبعت أحداث موقعة للسيرفر.</td></tr>
+      <tr><td>المراقبة</td><td>Sentry للأخطاء + سجل الـEdge Functions</td><td>نعرف المشكلة قبل ما العميل يتصل.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">بوابة الدفع (Paymob أو غيرها) ومزود واتساب نختارهم بعد مقارنة الرسوم والعقود. الكود مكتوب بحيث نغير المزود من غير ما نغير الشاشات.</p>
+</section>
+
+<section id="data">
+  <span class="eyebrow">قاعدة البيانات</span>
+  <h2>الجداول الأساسية في الـMVP</h2>
+  <div class="diagram"><pre class="mermaid">
+erDiagram
+  ORGS ||--o{ BRANCHES : has
+  ORGS ||--o{ STAFF : employs
+  ORGS ||--o{ MEMBERS : has
+  ORGS ||--o{ PLANS : sells
+  MEMBERS ||--|| MEMBER_SECRETS : "QR key"
+  MEMBERS ||--o{ SUBSCRIPTIONS : buys
+  PLANS ||--o{ SUBSCRIPTIONS : of
+  SUBSCRIPTIONS ||--o{ PAYMENTS : paid_by
+  MEMBERS ||--o{ CHECKINS : enters
+  BRANCHES ||--o{ CHECKINS : at
+  BRANCHES ||--o{ CLASS_SESSIONS : runs
+  CLASS_SESSIONS ||--o{ BOOKINGS : has
+  MEMBERS ||--o{ BOOKINGS : makes
+  MEMBERS ||--o{ INVITATIONS : sends
+  INVITATIONS |o--o| LEADS : becomes
+  MEMBERS ||--o| MEMBER_SCORES : churn_risk
+  </pre></div>
+  <div class="grid2">
+    <div class="box"><h3>قواعد ثابتة</h3><ul>
+      <li>كل صف فيه <code>org_id</code>، فجيم مستحيل يشوف داتا جيم تاني.</li>
+      <li>الفلوس <code>numeric(12,2)</code> بالجنيه، مش float.</li>
+      <li>الوقت <code>timestamptz</code> ويتعرض بتوقيت القاهرة.</li>
+      <li>الاشتراكات والمدفوعات والأعضاء والباقات عليها Trigger بيسجل كل تغيير في <code>audit_log</code>.</li>
+      <li>الدفع عليه <code>idempotency_key</code> عشان الـWebhook لو اتبعت مرتين ميتحسبش مرتين.</li>
+    </ul></div>
+    <div class="box"><h3>مؤشر الزحمة</h3><ul>
+      <li>اللي جوه = الدخول المسموح اللي لسه مخرجش.</li>
+      <li>لو مفيش بوابة خروج: بنفترض خروج بعد متوسط مدة التمرين في الفرع (75 دقيقة افتراضيًا، والأونر يغيرها).</li>
+      <li>النسبة = اللي جوه ÷ سعة الفرع، وبتتبعت لحظيًا بالـRealtime.</li>
+      <li>التوقع وأحسن وقت: متوسط نفس اليوم ونفس الساعة آخر 6 أسابيع.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="roles">
+  <span class="eyebrow">الصلاحيات</span>
+  <h2>مين يقدر يعمل إيه (متطبقة في قاعدة البيانات)</h2>
+  <div class="tablewrap"><table class="matrix">
+    <thead><tr><th>العملية</th><th>العضو</th><th>الكوتش</th><th>الريسبشن</th><th>السيلز</th><th>المدير</th><th>الأونر</th></tr></thead>
+    <tbody>
+      <tr><td>يشوف بياناته واشتراكه</td><td class="y">✓</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>يسجل دخول عضو</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>يبيع اشتراك ويحصّل</td><td class="r">من الأبلكيشن</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>يعدّل أو يلغي اشتراك أو دفعة</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>العملاء المحتملين والتجديدات</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>درجة خطر الترك</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>الباقات والأسعار والفروع</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>الموظفين وسجل العمليات</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">الكوتش في الـMVP بيشوف عملاءه بس من خلال الشات والبرامج (المرحلة 2). الموظف ممكن يتحدد لفرع واحد أو كل الفروع.</p>
+</section>
+
+<section id="flows">
+  <span class="eyebrow">أهم الـFlows</span>
+  <h2>الدخول بالـQR</h2>
+  <div class="diagram"><pre class="mermaid">
+sequenceDiagram
+  participant App as Member app
+  participant Desk as Reception / turnstile
+  participant DB as Supabase check_in()
+  App->>App: token = member_id . window . HMAC(secret), window = 30s
+  App-->>Desk: shows QR (changes every 30s)
+  Desk->>DB: check_in(branch, token)
+  DB->>DB: verify HMAC + window ±1
+  DB->>DB: active subscription? frozen? unpaid?
+  DB->>DB: insert check-in (allowed or refused + reason)
+  DB-->>Desk: allowed, reason, name, end date
+  Desk-->>Desk: profile card green / yellow / red
+  DB--)App: occupancy update (Realtime)
+  </pre></div>
+  <p class="cap">الكود بيتغير كل 30 ثانية، فصورة الـQR اللي العضو يبعتها لصاحبه مش هتشتغل. السر محفوظ على موبايل العضو بس، وموظفين الجيم مش بيشوفوه.</p>
+
+  <h2 style="margin-top:16px">التجديد والدفع</h2>
+  <ol class="flow">
+    <li><p>العضو يختار الباقة وطريقة الدفع. الأبلكيشن يطلب من Edge Function تعمل <code>payment</code> حالتها pending بمفتاح فريد.</p></li>
+    <li><p>الـFunction تفتح عملية عند بوابة الدفع (أو تطلع كود فوري) وترجع اللينك أو الكود.</p></li>
+    <li><p>البوابة تبعت Webhook. الـFunction تتأكد من التوقيع، والمبلغ، وإن الدفعة متحسبتش قبل كده.</p></li>
+    <li><p>في Transaction واحدة: الدفعة paid، الاشتراك يتمد من آخر تاريخ انتهاء، وسطر في سجل العمليات.</p></li>
+    <li><p>إيصال على واتساب وإشعار في الأبلكيشن. InstaPay: الدفعة بتفضل pending لحد ما موظف يأكد المرجع.</p></li>
+  </ol>
+
+  <h2 style="margin-top:16px">الريسبشن من غير نت</h2>
+  <ol class="flow">
+    <li><p>التابلت بيحتفظ بقائمة الأعضاء النشطين في الفرع (الاسم، الكود، تاريخ الانتهاء) ويحدثها كل 5 دقايق.</p></li>
+    <li><p>لما النت يقطع: الدخول بيتقبل بالكود الثابت أو الاسم من القائمة دي، ويتسجل محليًا مع علامة offline.</p></li>
+    <li><p>لما النت يرجع: كل العمليات تترفع بالترتيب، والسيرفر يعيد التحقق ويعلّم أي دخول كان مش المفروض يتقبل عشان المدير يراجعه.</p></li>
+  </ol>
+
+  <h2 style="margin-top:16px">درجة خطر الترك (نسخة الـMVP)</h2>
+  <p>كل ليلة الساعة 3 الفجر بتوقيت القاهرة، <code>pg_cron</code> بيحسب لكل عضو درجة من 0 لـ100 بقواعد واضحة، وبعدين نبدلها بموديل لما يبقى عندنا داتا كفاية:</p>
+  <pre class="code">risk = 40 × (1 − min(visits_30d / visits_prev_30d, 1))
+     + 25 × (days_left ≤ 10 ? 1 : 0)
+     + 15 × (no booking or coach contact in 21 days ? 1 : 0)
+     + 10 × (unpaid balance ? 1 : 0)
+     + 10 × (first 60 days of membership ? 1 : 0)</pre>
+</section>
+
+<section id="security">
+  <span class="eyebrow">الأمان والبيانات</span>
+  <h2>الحد الأدنى قبل أي عميل حقيقي</h2>
+  <div class="grid2">
+    <div class="box"><h3>متطبق في التصميم</h3><ul>
+      <li>RLS على كل جدول، والصلاحيات حسب الدور والجيم.</li>
+      <li>الأسرار (مفاتيح الدفع، مفتاح الـservice) في الـEdge Functions بس، مش في الأبلكيشن.</li>
+      <li>QR متغير وموقّع، ومحاولات الدخول المرفوضة بتتسجل.</li>
+      <li>سجل عمليات لكل تغيير في الفلوس والاشتراكات.</li>
+      <li>التحقق من توقيع الـWebhook ومنع تكرار الدفعة.</li>
+    </ul></div>
+    <div class="box"><h3>لازم يتعمل قبل الإطلاق</h3><ul>
+      <li>اختبارات آلية للصلاحيات: كل دور يحاول يقرا ويكتب اللي مش من حقه.</li>
+      <li>موافقة صريحة من العضو على الداتا الصحية (InBody، الصور) وسياسة خصوصية متوافقة مع قانون حماية البيانات المصري.</li>
+      <li>حد أقصى لمحاولات الـOTP ورسايل الـSMS.</li>
+      <li>نسخ احتياطي يومي واختبار استرجاع.</li>
+      <li>مراجعة أمان كاملة قبل أول جيم حقيقي.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="mvp">
+  <span class="eyebrow">نطاق الـMVP</span>
+  <h2>الشاشات اللي في أول نسخة</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>الواجهة</th><th>الشاشات</th><th>في النموذج دلوقتي</th></tr></thead>
+    <tbody>
+      <tr><td><b>تطبيق العضو</b></td><td>تسجيل بالموبايل، الرئيسية (QR + زحمة + اشتراك + كلاس جاي + InBody)، الكلاسات وقائمة الانتظار، الاشتراك والتجديد والدفع، ادعي صاحبك، البروفايل والإشعارات</td><td><span class="chip good">الرئيسية، الكلاسات، التجديد، الدعوات</span></td></tr>
+      <tr><td><b>الريسبشن</b></td><td>Scan أو بحث، ملف العضو بالألوان، تسجيل الدخول، ضيف/عميل جديد، تحصيل وتجديد، إشغال الفرع، وضع Offline</td><td><span class="chip good">كلهم ما عدا شاشة التحصيل</span></td></tr>
+      <tr><td><b>السيلز</b></td><td>التجديدات (بحث، فلاتر، ترتيب، تصدير Excel، العرض المقترح)، العملاء المحتملين على مراحل، التارجت</td><td><span class="chip good">موجودين</span></td></tr>
+      <tr><td><b>الأونر</b></td><td>ملخص الأسبوع، الإيراد، الأعضاء النشطين، التجديد، المعرضين يسيبوا، خريطة الزحمة، مقارنة الفروع</td><td><span class="chip good">موجودين</span></td></tr>
+      <tr><td><b>الإعدادات</b></td><td>الفروع والسعة، الباقات والأسعار، الموظفين والأدوار، جدول الكلاسات</td><td><span class="chip warn">لسه</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">مش في الـMVP (المرحلة 2): الشات مع الكوتش، برامج التمرين، المتجر، المنافسات والليدربورد، ربط InBody والبوابات. الشاشات اتصممت بحيث يدخلوا من غير ما نعيد بنا حاجة.</p>
+</section>
+
+<section id="plan">
+  <span class="eyebrow">خطة التنفيذ</span>
+  <h2>14 أسبوع تقريبًا بفريق صغير</h2>
+  <p class="cap">الفريق المقترح: 2 مطورين Full-stack، مطور موبايل، مصمم UI/UX نص وقت، وتستر. المدة تقديرية وبتتأكد بعد أول أسبوعين.</p>
+  <div class="timeline">
+    <div class="sprint"><span class="w">أسبوع 1–2</span><h3>الأساس</h3><ul><li>Supabase وقاعدة البيانات والصلاحيات</li><li>تسجيل الدخول بالـOTP</li><li>Design system عربي (فاتح وغامق)</li></ul></div>
+    <div class="sprint"><span class="w">أسبوع 3–5</span><h3>الاشتراكات والريسبشن</h3><ul><li>الباقات والاشتراكات والتجميد</li><li>شاشة الريسبشن والـQR</li><li>وضع Offline</li></ul></div>
+    <div class="sprint"><span class="w">أسبوع 6–8</span><h3>تطبيق العضو والدفع</h3><ul><li>الرئيسية والزحمة والكلاسات</li><li>بوابة الدفع وفوري وInstaPay</li><li>واتساب والإشعارات</li></ul></div>
+    <div class="sprint"><span class="w">أسبوع 9–11</span><h3>السيلز والأونر</h3><ul><li>التجديدات والعملاء المحتملين</li><li>درجة خطر الترك</li><li>داشبورد الأونر والتقارير</li></ul></div>
+    <div class="sprint"><span class="w">أسبوع 12–14</span><h3>التجربة مع جيم حقيقي</h3><ul><li>نقل داتا الجيم</li><li>مراجعة الأمان والأداء</li><li>تدريب الموظفين وإطلاق الـPilot</li></ul></div>
+  </div>
+</section>
+
+<section id="files">
+  <span class="eyebrow">اللي اتعمل في المشروع</span>
+  <h2>الملفات</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>الملف</th><th>فيه إيه</th><th>الحالة</th></tr></thead>
+    <tbody>
+      <tr><td><code>prototype/</code></td><td>نموذج شاشات شغال: تطبيق العضو، الريسبشن، السيلز، الأونر. عربي، فاتح وغامق، ويشتغل على الموبايل. ببيانات تجريبية.</td><td><span class="chip good">Build وLint وTypecheck نجحوا</span></td></tr>
+      <tr><td><code>supabase/migrations/0001_mvp_schema.sql</code></td><td>الجداول، الصلاحيات (RLS)، سجل العمليات، مؤشر الزحمة، ودالة الدخول بالـQR.</td><td><span class="chip warn">اتجرب على Postgres محلي. الصلاحيات لسه متجربتش</span></td></tr>
+      <tr><td><code>gym-platform-strategy.html</code></td><td>ورقة السوق والـSWOT.</td><td><span class="chip">منشورة</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+</div>

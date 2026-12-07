@@ -1,0 +1,61 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gymos-prototype",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "prototype",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5180",
+        "--strictPort"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "gymos-mobile-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "mobile",
+        "run",
+        "gym",
+        "--",
+        "gymos",
+        "start",
+        "--web",
+        "--port",
+        "8090"
+      ],
+      "port": 8090,
+      "env": {
+        
+        "BROWSER": "none"
+      }
+    },
+    {
+      "name": "gymos-mobile-demo-iron",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "mobile",
+        "run",
+        "gym",
+        "--",
+        "demo-iron",
+        "start",
+        "--web",
+        "--port",
+        "8091"
+      ],
+      "port": 8091,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  ]
+}

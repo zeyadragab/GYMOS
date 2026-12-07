@@ -1,0 +1,338 @@
+<title>استراتيجية منصة الجيمات</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: single reading column (RTL), section bands with a sticky chapter nav; SWOT as a 2x2 board; features as grouped lists */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#141A22; --muted:#5A6573; --line:#DCE1E7;
+  --accent:#E8501F; --accent-soft:#FDE9E1; --steel:#1F3A5F; --steel-soft:#E3EAF3;
+  --good:#1E7A4C; --good-soft:#E2F3EA; --warn:#A86A00; --warn-soft:#FBF0DA; --bad:#B42318; --bad-soft:#FBE4E2;
+  --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141A; --surface:#171E27; --ink:#E8ECF1; --muted:#9AA6B4; --line:#2A3441;
+  --accent:#FF7A4D; --accent-soft:#3A2018; --steel:#9DB8DC; --steel-soft:#1C2A3B;
+  --good:#5BC98E; --good-soft:#15291F; --warn:#E5B25A; --warn-soft:#2D2412; --bad:#F2877D; --bad-soft:#331A18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141A; --surface:#171E27; --ink:#E8ECF1; --muted:#9AA6B4; --line:#2A3441;
+  --accent:#FF7A4D; --accent-soft:#3A2018; --steel:#9DB8DC; --steel-soft:#1C2A3B;
+  --good:#5BC98E; --good-soft:#15291F; --warn:#E5B25A; --warn-soft:#2D2412; --bad:#F2877D; --bad-soft:#331A18; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.page{direction:rtl;max-width:980px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+h2{font-size:1.6rem;margin-bottom:12px}
+h3{font-size:1.1rem}
+p{margin:0}
+.eyebrow{font-size:.8rem;letter-spacing:.04em;color:var(--accent);font-weight:600}
+.lead{font-size:1.12rem;color:var(--muted);max-width:68ch}
+header.top{display:grid;gap:14px;padding-block:8px 28px;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem;color:var(--muted)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--steel-soft);color:var(--steel);font-size:.8rem;font-weight:600}
+.chip.acc{background:var(--accent-soft);color:var(--accent)}
+.chip.good{background:var(--good-soft);color:var(--good)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-4px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc ul{list-style:none;margin:0;padding:10px 4px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{white-space:nowrap;display:block;padding:4px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.9rem}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface);color:var(--ink);outline:none}
+section{padding-block:40px 8px;display:grid;gap:18px;scroll-margin-top:56px}
+.thesis{background:var(--steel);color:var(--bg);border-radius:16px;padding:24px;display:grid;gap:12px}
+.thesis p{max-width:70ch}
+.thesis strong{color:var(--bg)}
+:root .thesis{--tx:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:4px}
+.stat b{font-family:var(--f-display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.88rem;color:var(--muted)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-weight:500;color:var(--muted);font-size:.85rem;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td b{font-weight:600}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.swot{grid-template-columns:1fr}}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.q h3{display:flex;align-items:center;gap:8px}
+.q .k{font-family:var(--f-mono);font-size:.8rem;padding:1px 8px;border-radius:6px}
+.q.s .k{background:var(--good-soft);color:var(--good)}
+.q.w .k{background:var(--warn-soft);color:var(--warn)}
+.q.o .k{background:var(--steel-soft);color:var(--steel)}
+.q.t .k{background:var(--bad-soft);color:var(--bad)}
+.q ul{margin:0;padding-inline-start:18px;display:grid;gap:8px}
+.fix{display:block;font-size:.88rem;color:var(--muted);margin-top:2px}
+.fix::before{content:"الحل: ";color:var(--accent);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.box ul{margin:0;padding-inline-start:18px;display:grid;gap:6px}
+.killer{display:grid;gap:12px}
+.kf{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:12px;padding:16px 18px;display:grid;gap:6px}
+.kf .why{font-size:.9rem;color:var(--muted)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
+.tier .lvl{font-family:var(--f-mono);font-size:.8rem;color:var(--accent)}
+.steps{display:grid;gap:10px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--f-display);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
+.phase .when{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.phase ul{margin:0;padding-inline-start:18px;display:grid;gap:4px;font-size:.93rem}
+.note{font-size:.88rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+.src{font-size:.85rem;color:var(--muted)}
+.src ol{padding-inline-start:20px;display:grid;gap:4px}
+.src a{color:var(--steel);word-break:break-word}
+.discuss{display:grid;gap:8px;margin:0;padding-inline-start:20px}
+@media (prefers-reduced-motion:no-preference){nav.toc a{transition:background .15s}}
+</style>
+
+<div class="page">
+<header class="top">
+  <span class="eyebrow">ورقة استراتيجية · ديسمبر 2026</span>
+  <h1>منصة واحدة للجيم: من باب الريسبشن لحد الأونر</h1>
+  <p class="lead">تحليل لسوق الجيمات وأنظمتها في مصر، SWOT كامل مع حلول، وأقوى الفيتشرز اللي تخلّي المنتج يدخل على أقوى الجيمات ويكسب.</p>
+  <div class="meta"><span class="chip">اسم عمل مؤقت: GymOS</span><span class="chip acc">للنقاش الداخلي</span></div>
+</header>
+
+<nav class="toc" aria-label="أقسام الورقة"><ul>
+  <li><a href="#thesis">الفكرة</a></li><li><a href="#market">السوق</a></li><li><a href="#competitors">المنافسين</a></li>
+  <li><a href="#swot">SWOT</a></li><li><a href="#killer">نقاط القوة</a></li><li><a href="#features">الفيتشرز</a></li>
+  <li><a href="#hardware">ربط الأجهزة</a></li><li><a href="#gtm">النزول للسوق</a></li><li><a href="#roadmap">الخطة</a></li><li><a href="#discuss">للنقاش</a></li>
+</ul></nav>
+
+<section id="thesis">
+  <div class="thesis">
+    <span class="eyebrow" style="color:var(--accent-soft)">الخلاصة في فقرة</span>
+    <h2 style="color:var(--bg)">السوق المصري متقسم لتلت حاجات، ومفيش حد جامعهم</h2>
+    <p>(1) برامج إدارة محلية رخيصة بتعمل اشتراكات وحضور بالباركود/QR وبس. (2) أبلكيشنات أعضاء معمولة لكل جيم لوحده (White-label) فيها حجز كلاسات وأخبار. (3) منصات عالمية قوية (Technogym، EGYM، Virtuagym، Glofox، Perfect Gym) لكن غالية، ومش معمولة للعربي ولا لطرق الدفع المصرية ولا لطريقة شغل الريسبشن والسيلز عندنا.</p>
+    <p><strong>الفرصة:</strong> منصة عربي أولًا تجمع العمليات + تجربة العضو + بيانات الأجهزة + الدفع المحلي في سيستم واحد، وتبيع للأونر حاجة واحدة واضحة: <strong>زيادة التجديدات وتقليل الأعضاء اللي بيسيبوا (Churn) بأرقام يشوفها في الداشبورد.</strong></p>
+  </div>
+</section>
+
+<section id="market">
+  <span class="eyebrow">السوق</span>
+  <h2>صورة سريعة لسوق الجيمات في مصر</h2>
+  <div class="stats">
+    <div class="stat"><b>‎$151M</b><span>حجم سوق اشتراكات الجيم في مصر 2025 (تقدير Deep Market Insights)</span></div>
+    <div class="stat"><b>‎11.8%</b><span>نمو سنوي متوقع 2026–2034 حسب نفس المصدر</span></div>
+    <div class="stat"><b>8 فروع</b><span>خطة توسع Gold's Gym مصر بتكلفة حوالي 150 مليون جنيه (Enterprise)</span></div>
+    <div class="stat"><b>500 ج</b><span>سعر يوم واحد في بعض جيمات القاهرة البريميوم (Enterprise 2025)</span></div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>مين اللاعبين الكبار</h3><ul>
+      <li>سلاسل: Gold's Gym، UFC Gym، Science، BeFit360، World Gym، Evolution، Hit.</li>
+      <li>بوتيك: Reformer Pilates، CrossFit، استوديوهات كلاسات (موجة قوية في القاهرة 2026).</li>
+      <li>جيمات الكمبوندات والنوادي (SODIC، Marassi، New Cairo، الشيخ زايد، الساحل).</li>
+    </ul></div>
+    <div class="box"><h3>إيه اللي بيحرك السوق</h3><ul>
+      <li>توسع السلاسل في شرق وغرب القاهرة والساحل.</li>
+      <li>المنافسة بقت على "التجربة" والتخصيص مش على الأجهزة بس.</li>
+      <li>الأسعار بتعلى بسبب التضخم، فالأونر محتاج يبرر السعر بقيمة واضحة للعضو.</li>
+      <li>العضو متعود على أبلكيشنات زي طلبات وأوبر، ومستني نفس المستوى من الجيم.</li>
+    </ul></div>
+  </div>
+  <p class="note">أرقام حجم السوق بتختلف جدًا من مصدر للتاني حسب طريقة الحساب، فاعتبروها اتجاه مش رقم نهائي. قبل الـpitch محتاجين نتأكد بنفسنا بزيارات ومكالمات مع 10–15 جيم.</p>
+</section>
+
+<section id="competitors">
+  <span class="eyebrow">المنافسين</span>
+  <h2>الأنظمة الموجودة عاملة إزاي، وفين الثغرة</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>الفئة</th><th>أمثلة</th><th>اللي بيعملوه</th><th>الثغرة اللي ندخل منها</th></tr></thead>
+    <tbody>
+      <tr><td><b>برامج إدارة محلية</b></td><td>GymFlow، Egypt Gym Manager، Fekra GYM، Gym Manager (مدير الجيم)، برامج Freelance</td><td>اشتراكات، حضور بالباركود/QR، تنبيه التجديد، أحيانًا شغل Offline</td><td>مفيش تجربة عضو قوية، مفيش داتا ولا ذكاء، تقارير سطحية، شكل قديم</td></tr>
+      <tr><td><b>أبلكيشنات أعضاء لكل جيم</b></td><td>WorldGym EG، EvolutionGym EGY، Hit Egypt، Reform Gym، Fox Gym، The Studio Egypt</td><td>حجز كلاسات، أخبار وعروض، متابعة الاشتراك، Hit فيها QR و دعوة ضيوف و Apple Wallet</td><td>كل واحد جزيرة لوحده، مفيش ربط بالأجهزة ولا الزحمة ولا المنافسات ولا المتجر، ومش مربوطة بداشبورد أونر قوية</td></tr>
+      <tr><td><b>أدلة وماركت بليس</b></td><td>CairoGyms، BookSportz، Fresha</td><td>عرض الجيمات وبيع اشتراكات أو حجز</td><td>بتاخد العميل من الجيم بدل ما تخدمه، مش نظام تشغيل</td></tr>
+      <tr><td><b>منصات عالمية</b></td><td>Technogym Mywellness، EGYM، Virtuagym، Glofox، Perfect Gym</td><td>كل حاجة تقريبًا: أبلكيشن، حجز، AI، ربط أجهزة (خصوصًا أجهزتهم)</td><td>غالية بالدولار، دعم عربي ضعيف، مفيش Fawry/InstaPay/ValU، مفيش دعم محلي على الأرض، ومقفولة على براند الأجهزة</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">الملاحظة الأهم: مفيش لاعب محلي واضح جامع "التشغيل + تجربة العضو + الأجهزة + الداتا". ده المكان اللي نقف فيه.</p>
+</section>
+
+<section id="swot">
+  <span class="eyebrow">تحليل SWOT</span>
+  <h2>نقاط القوة والضعف والفرص والتهديدات، وإزاي نحل كل واحدة</h2>
+  <div class="swot">
+    <div class="q s"><h3><span class="k">S</span> نقاط القوة</h3><ul>
+      <li>منتج واحد بيغطي العضو + الكوتش + الريسبشن + السيلز + الأونر، بدل 4 أدوات.</li>
+      <li>عربي أولًا ومعمول على طريقة الشغل المصرية (تجميد الاشتراك، الأقساط، العروض، الكاش).</li>
+      <li>فيتشرز مش موجودة محليًا: مؤشر الزحمة، تقييم ومستويات، منافسات، متجر، ربط أجهزة.</li>
+      <li>تكلفة أقل كتير من المنصات العالمية، ودعم على الأرض بنفس اللغة.</li>
+      <li>إحنا بنبني من الصفر، فنقدر نصمم الداتا من الأول عشان الـAI والتقارير.</li>
+    </ul></div>
+    <div class="q w"><h3><span class="k">W</span> نقاط الضعف</h3><ul>
+      <li>براند جديد ومفيش Case study.<span class="fix">Pilot مجاني 3 شهور لجيم واحد معروف، ونطلع منه أرقام قبل/بعد ونستخدمها في البيع.</span></li>
+      <li>نطاق كبير جدًا يأخر الإطلاق.<span class="fix">MVP مركز على 5 حاجات (تحت في الخطة)، والباقي على مراحل.</span></li>
+      <li>ربط الأجهزة معقد ومختلف من براند للتاني.<span class="fix">نبدأ بـQR على كل جهاز (بيشتغل مع أي براند)، وبعدين APIs الشركات، وبعدين حساسات.</span></li>
+      <li>فريق دعم وتركيب محدود في البداية.<span class="fix">Onboarding جاهز: نقل الداتا من Excel أو السيستم القديم في 48 ساعة، وفيديوهات تدريب للريسبشن.</span></li>
+    </ul></div>
+    <div class="q o"><h3><span class="k">O</span> الفرص</h3><ul>
+      <li>سوق بينمو وسلاسل بتفتح فروع جديدة ومحتاجة سيستم Multi-branch.</li>
+      <li>المنصات العالمية مش مخدومة محليًا، والأونر زهقان من الدفع بالدولار.</li>
+      <li>الدفع الرقمي في مصر بقى طبيعي (InstaPay، المحافظ، Fawry، Paymob، ValU للأقساط).</li>
+      <li>موجة البوتيك (Pilates، CrossFit) محتاجة حجز كلاسات وإدارة سعة دقيقة.</li>
+      <li>الكمبوندات والمطورين العقاريين عندهم جيمات ومحتاجين نظام واحد لكل الكلوب هاوس.</li>
+      <li>دخل إضافي للجيم من المتجر والمكملات والـPT، وإحنا ناخد عمولة.</li>
+      <li>التوسع للخليج بعد مصر بنفس المنتج العربي.</li>
+    </ul></div>
+    <div class="q t"><h3><span class="k">T</span> التهديدات</h3><ul>
+      <li>منصة عالمية تعمل نسخة عربي أو وكيل محلي.<span class="fix">نتفوق في اللي صعب عليهم: الدفع المحلي، الدعم على الأرض، السعر بالجنيه، والسرعة في التطوير حسب طلب العميل.</span></li>
+      <li>الجيمات بتقاوم التغيير والريسبشن متعود على الطريقة القديمة.<span class="fix">واجهة ريسبشن بخطوة واحدة (Scan، وبس)، ونقل الداتا علينا إحنا.</span></li>
+      <li>التضخم وتغير سعر الصرف بيأثر على تكلفة السيرفرات وقدرة الجيم على الدفع.<span class="fix">تسعير بالجنيه مرتبط بعدد الأعضاء النشطين، وسيرفرات بتكلفة محسوبة، وخطة سنوية بخصم.</span></li>
+      <li>حماية البيانات (قانون حماية البيانات الشخصية المصري) وداتا صحية زي InBody.<span class="fix">صلاحيات حسب الدور، موافقة صريحة من العضو، تشفير، وسجل لكل عملية.</span></li>
+      <li>الإنترنت بيقطع في الريسبشن.<span class="fix">وضع Offline يسجل الدخول محليًا ويزامن بعدين.</span></li>
+      <li>منافسين محليين ينسخوا الفيتشرز.<span class="fix">الميزة الحقيقية هتبقى الداتا المتراكمة والـAI والعلاقة مع العميل، مش فيتشر واحدة.</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="killer">
+  <span class="eyebrow">أقوى نقاط نبيع بيها</span>
+  <h2>الـ8 حاجات اللي تفرقنا عن أي سيستم في السوق</h2>
+  <div class="killer">
+    <div class="kf"><h3>1. مؤشر الزحمة اللحظي + أحسن وقت تروح فيه</h3><p>عدد الموجودين دلوقتي من الدخول والخروج (البوابات أو متوسط مدة التمرين)، كنسبة من سعة الجيم وكمان لكل منطقة (كارديو، أوزان حرة). خريطة حرارية للأسبوع، وإشعار "الجيم فاضي دلوقتي".</p><p class="why">العضو بيستخدمها كل يوم، والأونر بيستفيد منها في توزيع الزحمة وتسعير الساعات الهادية.</p></div>
+    <div class="kf"><h3>2. توقع العضو اللي هيمشي (Churn) قبل ما يمشي</h3><p>الحضور قل؟ الاشتراك قرب يخلص؟ مبيكلمش الكوتش؟ السيستم يدي لكل عضو درجة خطورة ويطلع للسيلز قائمة "كلمهم النهارده" مع عرض مقترح.</p><p class="why">ده اللي بيبيع للأونر: كل عضو بنرجعه فلوس مباشرة.</p></div>
+    <div class="kf"><h3>3. ملف العضو الذكي على شاشة الريسبشن</h3><p>Scan للـQR يطلع في ثانية: الصورة، حالة الاشتراك، الأيام الباقية، الفلوس المتأخرة، عيد ميلاده النهارده، الكوتش بتاعه، آخر InBody. مع لون واضح: أخضر/أصفر/أحمر.</p><p class="why">تجربة "بريميوم" يحسها العضو من أول لحظة، ومفيش تلاعب في الدخول.</p></div>
+    <div class="kf"><h3>4. تقييم ومستويات ومنافسات</h3><p>نظام نقط ومستويات للعضو حسب الالتزام والتقدم، ليدربورد داخل الجيم وبين الفروع، تحديات شهرية (أكتر حضور، أقوى Deadlift، تحدي خسارة وزن بقياس InBody)، وجوايز من المتجر.</p><p class="why">الـGamification بيرفع الحضور، والحضور هو اللي بيجيب التجديد.</p></div>
+    <div class="kf"><h3>5. كوتش في جيبك</h3><p>اشتراك مع كوتش، برنامج تمرين وتغذية، لايف شات، متابعة الصور والقياسات، وتقييم للكوتش. AI بيقترح الأوزان الجاية ويلخص تقدم العضو للكوتش قبل السيشن.</p><p class="why">بيزود مبيعات الـPT، وهي أعلى هامش ربح في الجيم.</p></div>
+    <div class="kf"><h3>6. دعوات وإحالات بتتقاس</h3><p>العضو يبعت دعوة بـQR لضيف، الضيف يدخل يوم مجاني، والسيستم يتابعه كـLead لحد ما يشترك، والعضو ياخد مكافأة.</p><p class="why">أرخص طريقة لجلب أعضاء جدد، وكل حاجة متسجلة للسيلز.</p></div>
+    <div class="kf"><h3>7. دفع مصري كامل</h3><p>تجديد من الأبلكيشن بـInstaPay، المحافظ، الكروت، Fawry، وتقسيط عن طريق شركات التقسيط. تجديد تلقائي وتذكير على واتساب.</p><p class="why">بيقلل الطابور في الريسبشن والفلوس المتأخرة.</p></div>
+    <div class="kf"><h3>8. ربط الأجهزة وInBody</h3><p>العضو يعمل Scan على الجهاز يشوف فيديو الاستخدام الصح ويسجل التمرين، ونتايج InBody تدخل ملفه أوتوماتيك وتظهر في رسم تقدمه.</p><p class="why">ده اللي يحسس العضو إن الجيم "ذكي"، ومفيش حد محلي عامله.</p></div>
+  </div>
+</section>
+
+<section id="features">
+  <span class="eyebrow">الفيتشرز بالتفصيل</span>
+  <h2>كل واجهة ومحتاجة إيه</h2>
+  <div class="grid2">
+    <div class="box"><h3>أبلكيشن العضو</h3><ul>
+      <li>QR شخصي للدخول + Apple/Google Wallet.</li>
+      <li>الاشتراك: التجديد، التجميد، الترقية، سجل الدفع.</li>
+      <li>مؤشر الزحمة وأحسن وقت.</li>
+      <li>حجز كلاسات بسعة لحظية وقائمة انتظار.</li>
+      <li>مكتبة تمارين بفيديو عربي، وبرنامج من الكوتش.</li>
+      <li>تتبع التمارين والأوزان والقياسات وInBody.</li>
+      <li>لايف شات مع الكوتش وحجز سيشن.</li>
+      <li>بروفايل، مستوى، شارات، ليدربورد، منافسات.</li>
+      <li>دعوة صحاب وأيام ضيوف.</li>
+      <li>المتجر: مكملات، ملابس، مشروبات، استلام من الريسبشن.</li>
+      <li>إشعارات ذكية (فاضي دلوقتي، اشتراكك قرب يخلص).</li>
+    </ul></div>
+    <div class="box"><h3>أبلكيشن الكوتش</h3><ul>
+      <li>قائمة العملاء وحالة كل واحد والتزامه.</li>
+      <li>بناء برامج تمرين وتغذية من Templates.</li>
+      <li>شات، ملاحظات، ومتابعة الصور والقياسات.</li>
+      <li>جدول السيشنات والحجوزات.</li>
+      <li>العمولة والتارجت والتقييم.</li>
+      <li>تنبيه: العميل ده مجاش بقاله أسبوع.</li>
+    </ul></div>
+    <div class="box"><h3>شاشة الريسبشن</h3><ul>
+      <li>Scan QR أو كارت أو بصمة/وش مع البوابات.</li>
+      <li>ملف العضو فورًا بالألوان.</li>
+      <li>تسجيل ضيف أو Lead في 20 ثانية.</li>
+      <li>تحصيل وتجديد وطباعة/إرسال إيصال.</li>
+      <li>بيع من المتجر (POS) وتسليم الطلبات.</li>
+      <li>شغل Offline مع مزامنة.</li>
+    </ul></div>
+    <div class="box"><h3>داشبورد السيلز (CRM)</h3><ul>
+      <li>Pipeline: Lead → زيارة → يوم تجربة → اشتراك.</li>
+      <li>مصادر العملاء (إحالة، سوشيال، Walk-in).</li>
+      <li>قائمة التجديدات وقائمة الخطر (Churn).</li>
+      <li>عروض وكوبونات وباقات.</li>
+      <li>تارجت وعمولة لكل موظف سيلز.</li>
+      <li>رسايل واتساب وتذكير جاهزة.</li>
+    </ul></div>
+    <div class="box"><h3>داشبورد الأونر</h3><ul>
+      <li>الإيراد اليومي/الشهري لكل فرع ولكل مصدر.</li>
+      <li>الأعضاء النشطين، الجداد، اللي مشيوا، ونسبة التجديد.</li>
+      <li>متوسط قيمة العضو (LTV) وتكلفة جلبه.</li>
+      <li>أداء الكوتشز والسيلز.</li>
+      <li>الزحمة بالساعة واستخدام الأجهزة.</li>
+      <li>المتجر والمخزون.</li>
+      <li>مقارنة الفروع وصلاحيات لكل دور.</li>
+      <li>ملخص AI أسبوعي: إيه اللي اتغير وتعمل إيه.</li>
+    </ul></div>
+    <div class="box"><h3>إدارة وتشغيل</h3><ul>
+      <li>Multi-branch، اشتراك يدخل كل الفروع أو فرع واحد.</li>
+      <li>صيانة الأجهزة: بلاغ من العضو بـScan وجدول صيانة.</li>
+      <li>شيفتات الموظفين والحضور.</li>
+      <li>المصروفات والرواتب الأساسية.</li>
+      <li>سجل لكل عملية (مين عمل إيه وإمتى).</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="hardware">
+  <span class="eyebrow">ربط الأجهزة</span>
+  <h2>إزاي نربط الأجهزة من غير ما نتقفل على براند واحد</h2>
+  <div class="tiers">
+    <div class="tier"><span class="lvl">المرحلة 1 · من أول يوم</span><h3>QR على كل جهاز</h3><p>ستيكر على كل جهاز. العضو يعمل Scan يشوف طريقة الاستخدام، يسجل الأوزان، أو يبلغ عن عطل. بيشتغل مع أي براند ومن غير تكلفة.</p></div>
+    <div class="tier"><span class="lvl">المرحلة 2</span><h3>البوابات وInBody</h3><p>ربط مع بوابات الدخول وأجهزة البصمة/الوش الموجودة في الجيمات، ومع أجهزة InBody عشان القياسات تدخل ملف العضو أوتوماتيك. البوابات كمان بتخلي مؤشر الزحمة دقيق.</p></div>
+    <div class="tier"><span class="lvl">المرحلة 3</span><h3>الأجهزة الذكية والحساسات</h3><p>ربط مع منصات الأجهزة المتوصلة للشركات الكبيرة لو الجيم عنده منها، وحساسات بسيطة على الأجهزة القديمة تعد الاستخدام. نلاقي منها: الأجهزة الأكتر استخدامًا، والوقت اللي محتاجة فيه صيانة.</p></div>
+  </div>
+  <p class="note">قبل ما نوعد عميل بربط جهاز معين، لازم نتأكد إن الشركة المصنعة بتفتح API للطرف التالت، وإيه شروطها.</p>
+</section>
+
+<section id="gtm">
+  <span class="eyebrow">النزول للسوق</span>
+  <h2>إزاي نبيع لأقوى الجيمات في مصر</h2>
+  <ol class="steps">
+    <li><div><h3>نبدأ بأبحاث على الأرض</h3><p>نزور 10–15 جيم (سلسلة كبيرة، بوتيك، جيم كمبوند) ونقعد مع الأونر والريسبشن والسيلز. نسأل: بيستخدموا إيه، بيدفعوا كام، إيه اللي بيضايقهم، وبيخسروا أعضاء ليه.</p></div></li>
+    <li><div><h3>Pilot مع جيم واحد معروف</h3><p>مجانًا أو بخصم كبير 3 شهور، مقابل إننا ننشر النتايج باسمهم. نقيس: نسبة التجديد، الحضور، مبيعات الـPT، ووقت الطابور في الريسبشن.</p></div></li>
+    <li><div><h3>رسالة بيع واحدة</h3><p>"هنرجعلك أعضاء كانوا هيمشوا، ونزود دخلك من الـPT والمتجر، والأونر يشوف كل ده في داشبورد على موبايله." مش "عندنا 100 فيتشر".</p></div></li>
+    <li><div><h3>تسعير بالجنيه حسب الأعضاء النشطين</h3><p>3 باقات: أساسي (تشغيل وريسبشن)، احترافي (أبلكيشن العضو والكوتش والـCRM)، سلاسل (Multi-branch، AI، ربط أجهزة، براند خاص بالجيم). اشتراك سنوي بخصم، ونسبة صغيرة على مبيعات المتجر والدفع أونلاين. الأرقام نحددها بعد المقابلات.</p></div></li>
+    <li><div><h3>نقل مجاني من السيستم القديم</h3><p>إحنا ننقل الأعضاء والاشتراكات من Excel أو أي برنامج في 48 ساعة. ده بيشيل أكبر سبب للرفض.</p></div></li>
+    <li><div><h3>قنوات شراكة</h3><p>موزعين الأجهزة الرياضية في مصر (بيبيعوا للجيمات الجديدة أصلًا)، المطورين العقاريين اللي عندهم كلوب هاوس، وشركات المكملات للمتجر.</p></div></li>
+  </ol>
+</section>
+
+<section id="roadmap">
+  <span class="eyebrow">خطة البناء</span>
+  <h2>نبني على 3 مراحل</h2>
+  <div class="road">
+    <div class="phase"><span class="when">MVP · حوالي 3–4 شهور</span><h3>اللي يكفي نبيع</h3><ul>
+      <li>اشتراكات ودفع مصري.</li><li>ريسبشن بـQR وملف العضو.</li><li>أبلكيشن العضو: QR، الاشتراك، الزحمة، حجز كلاسات.</li><li>داشبورد أونر أساسية.</li><li>CRM للسيلز وقائمة التجديدات.</li>
+    </ul></div>
+    <div class="phase"><span class="when">المرحلة 2 · 3 شهور بعدها</span><h3>اللي يخلي العضو يفتح الأبلكيشن كل يوم</h3><ul>
+      <li>الكوتش: برامج وشات وPT.</li><li>مكتبة التمارين وتتبع التقدم وInBody.</li><li>التقييم والمستويات والمنافسات.</li><li>الدعوات والإحالات.</li><li>المتجر وPOS.</li>
+    </ul></div>
+    <div class="phase"><span class="when">المرحلة 3</span><h3>اللي محدش يقدر ينسخه بسهولة</h3><ul>
+      <li>توقع الـChurn وAI للسيلز والأونر.</li><li>ربط الأجهزة الذكية والحساسات.</li><li>Multi-branch كامل وأبلكيشن ببراند الجيم.</li><li>تحديات بين الجيمات المختلفة.</li><li>التوسع للخليج.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="discuss">
+  <span class="eyebrow">أفكار للنقاش</span>
+  <h2>حاجات محتاجين نقرر فيها مع بعض</h2>
+  <ol class="discuss">
+    <li>نبدأ بسلاسل كبيرة (بيع أبطأ وقيمة أعلى) ولا جيمات متوسطة وبوتيك (بيع أسرع)؟ رأيي: بوتيك وجيم واحد كبير كـPilot مع بعض.</li>
+    <li>الأبلكيشن يبقى باسمنا (المستخدم يشوف كل الجيمات) ولا باسم كل جيم (White-label)؟ رأيي: باسم الجيم للسلاسل، وباسمنا للجيمات الصغيرة.</li>
+    <li>هل نعمل "باس" يدخل أكتر من جيم من الأبلكيشن بتاعنا بعد ما يبقى عندنا جيمات كفاية؟ دي ممكن تبقى بيزنس تاني كبير.</li>
+    <li>منافسات بين الجيمات المختلفة: فرصة تسويق للجيمات، بس محتاجة موافقة الأونرز.</li>
+    <li>المتجر: إحنا نمسك المخزون ولا الجيم؟ رأيي: الجيم، وإحنا ناخد نسبة على السيستم.</li>
+    <li>الـAI: نبدأ بملخصات وتنبيهات بسيطة ومفيدة، مش "كوتش AI" كامل من أول يوم.</li>
+  </ol>
+</section>
+
+<section class="src" aria-label="المصادر">
+  <h3>المصادر</h3>
+  <ol>
+    <li><a href="https://deepmarketinsights.com/vista/insights/gym-membership-market/egypt">Deep Market Insights: Egypt Gym Membership Market</a></li>
+    <li><a href="https://www.kenresearch.com/industry-reports/egypt-fitness-equipment-market.md">Ken Research: Egypt Fitness Equipment Market</a></li>
+    <li><a href="https://enterpriseam.com/egypt/?p=712756">Enterprise: The business of sports</a></li>
+    <li><a href="https://enterpriseam.com/egypt/2025/01/17/your-guide-to-cairos-best-gyms-and-gear/">Enterprise: Guide to Cairo's best gyms (2025)</a></li>
+    <li><a href="https://enterpriseam.com/egypt/2026/06/24/reformer-pilates-is-having-a-moment-in-cairo-and-the-people-building-it-arent-necessarily-fitness-instructors/">Enterprise: Reformer pilates in Cairo (2026)</a></li>
+    <li><a href="https://www.nawy.com/blog/120092-best-gyms-in-egypt-east-west-cairo-north-coast-more">Nawy: Best gyms in Egypt</a></li>
+    <li><a href="https://freedom251.com/apps/gymflow-gym-check-in-software/">GymFlow</a> · <a href="https://apps.apple.com/us/app/id6446263181">Fekra GYM</a> · <a href="https://apps.apple.com/us/app/id1555868079">Gym Manager مدير الجيم</a></li>
+    <li><a href="https://apps.apple.com/app/id6763587197">Hit Egypt</a> · <a href="https://apps.apple.com/ch/app/worldgym-eg/id1522604409?l=en">WorldGym EG</a> · <a href="https://apps.apple.com/us/app/id6450374346">EvolutionGym EGY</a> · <a href="https://apps.apple.com/eg/app/reform-gym/id6499063621">Reform Gym</a> · <a href="https://apps.apple.com/lb/app/the-studio-egypt/id6475266522">The Studio Egypt</a></li>
+    <li><a href="https://apps.apple.com/app/id1592688679">CairoGyms</a> · <a href="https://apps.apple.com/us/app/booksportz/id1637270498">BookSportz</a></li>
+    <li><a href="https://us.egym.com/us/cloud/management-software">EGYM</a> · <a href="https://www.capterra.ae/directory/33276/gym-management/software">Capterra UAE: Gym management software</a> · <a href="https://www.healthclubmanagement.co.uk/health-club-management-features/Software-System-upgrades/37919">Health Club Management</a></li>
+  </ol>
+</section>
+</div>
